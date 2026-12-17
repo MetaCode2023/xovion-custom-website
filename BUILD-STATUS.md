@@ -45,3 +45,12 @@ Light UI polish: consistent surface/button/input radii, calmer heading sizing, t
 ## Sample themes — 2026-12-17
 
 The single sample is replaced by three themes, each rebuilt from one of the owner's real business sites and de-identified: `haul` (dumpster rental style, default), `estate` (landscape design style) and `capital` (investment firm style). New fictional names, copy and marks; no real phone numbers, emails, addresses, domains, reviews, people, city references or property photos. The few photos kept are generic images from the owner's own sites that show no real property or brand. Fonts (Inter, Playfair Display, DM Sans) are bundled from Fontsource with their OFL licenses. `npm run theme` switches themes with backups; `tests/themes.test.mjs` checks each theme renders, keeps the test hooks, bundles every referenced asset and loads nothing remote. CI runs the browser suite against all three themes.
+
+## Windows and Safari-engine fixes — 2026-12-17
+
+Found in a recorded Windows run of a copy of this template:
+- `tests/themes.test.mjs` built its root from `URL.pathname`, which gives `/C:/...` on Windows and became `C:\C:\...`. It now uses `fileURLToPath`, so `npm run verify` no longer fails there.
+- `npm run build` emptied `dist/` by deleting the folder, which fails with EBUSY on Windows while `npm run dev` holds it open. It now empties the folder's contents and retries briefly locked files.
+- WebKit on macOS and Windows leaves links out of Tab order by default (Linux WebKit does not). There the skip-link check confirms the skip link is the first focusable element and focuses it directly. The FAQ check taps on touch devices and reads the `open` property, and the FAQ and dialog checks wait for smooth scrolling to stop before clicking.
+- The preview Worker name is now `my-business-website-preview`.
+Checked here on Linux (unit tests, Chromium browser checks). Austin's Windows run then confirmed the path and FAQ fixes; the skip-link and dialog-reopen changes followed from that run. Rerun `npm run verify` and `npm run test:browser` on Windows to confirm.
