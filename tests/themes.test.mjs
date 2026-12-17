@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import {readFile, mkdtemp, cp, mkdir, writeFile, readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {renderSite, validateSite} from '../scripts/build.mjs';
 import {listThemes, applyTheme} from '../scripts/theme.mjs';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const themes = await listThemes(root);
 
 test('three sample themes ship with the kit', () => {

@@ -1,4 +1,10 @@
-import {readFile, mkdir, writeFile, cp, rm} from 'node:fs/promises';
+import {readFile, mkdir, writeFile, cp, rm, readdir} from 'node:fs/promises';
+// Empty dist/ instead of deleting the folder: on Windows a running dev server holds dist/ open,
+// and removing the folder itself fails with EBUSY. Retries cover files that are briefly locked.
+async function clearDist(){
+ await mkdir('dist',{recursive:true});
+ for(const entry of await readdir('dist'))await rm(`dist/${entry}`,{recursive:true,force:true,maxRetries:5,retryDelay:200});
+}
 import {pathToFileURL} from 'node:url';
 export const escapeHTML = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function enabledSections(site){
@@ -58,7 +64,7 @@ export async function build(production=false){
  const s=JSON.parse(await readFile(new URL('../src/site.json',import.meta.url),'utf8'));
  const template=await readFile(new URL('../src/index.html',import.meta.url),'utf8');
  const html=renderSite(s,template,production);
- await rm('dist',{recursive:true,force:true});await mkdir('dist');await cp('public','dist',{recursive:true});await writeFile('dist/index.html',html);await cp('src/client.js','dist/client.js');
+ await clearDist();await cp('public','dist',{recursive:true});await writeFile('dist/index.html',html);await cp('src/client.js','dist/client.js');
  if(production)await rm('dist/start',{recursive:true,force:true});
  else{
   await mkdir('dist/start/guides',{recursive:true});

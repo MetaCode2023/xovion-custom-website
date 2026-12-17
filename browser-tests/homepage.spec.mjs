@@ -3,14 +3,16 @@ import {readFile} from 'node:fs/promises';
 import {renderSite} from '../scripts/build.mjs';
 const template=await readFile(new URL('../src/index.html',import.meta.url),'utf8');
 const site=JSON.parse(await readFile(new URL('../src/site.json',import.meta.url),'utf8'));
+// Safari's engine on macOS and Windows skips links on Tab unless Option/Alt is held; Linux WebKit does not.
+const linkTab=browserName=>browserName==='webkit'&&process.platform!=='linux'?'Alt+Tab':'Tab';
 
-test('homepage navigation and FAQs work without browser errors',async({page})=>{
+test('homepage navigation and FAQs work without browser errors',async({page,isMobile})=>{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/');await expect(page.locator('h1')).toBeVisible();
  for(const target of ['services','process','contact'].filter(x=>x==='contact'||site.sections?.[x]!==false)){
   await page.locator(`nav a[href="#${target}"]`).click();await expect(page).toHaveURL(new RegExp(`#${target}$`));await expect(page.locator(`#${target}`)).toBeInViewport();
  }
- if(site.sections?.faq!==false){const faq=page.locator('details').first();await faq.locator('summary').click();await expect(faq).toHaveAttribute('open','');await expect(faq.locator('p')).toBeVisible();await faq.locator('summary').click();await expect(faq).not.toHaveAttribute('open','');}
+ if(site.sections?.faq!==false){const faq=page.locator('details').first(),summary=faq.locator('summary'),press=()=>isMobile?summary.tap():summary.click();await press();await expect(faq).toHaveJSProperty('open',true);await expect(faq.locator('p')).toBeVisible();await press();await expect(faq).toHaveJSProperty('open',false);}
  expect(errors).toEqual([]);
 });
 
@@ -26,8 +28,8 @@ test('service dialog validates, sends nothing and resets after closing',async({p
  expect(submissions).toEqual([]);
 });
 
-test('keyboard users can skip navigation and close the dialog with Escape',async({page})=>{
- await page.goto('/');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#main$/);
+test('keyboard users can skip navigation and close the dialog with Escape',async({page,browserName})=>{
+ await page.goto('/');await page.keyboard.press(linkTab(browserName));await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#main$/);
  if(site.contactMode!=='demo')return;
  const opener=page.locator('.hero [data-demo]');await opener.focus();await page.keyboard.press('Enter');await expect(page.getByRole('dialog')).toBeVisible();
  await page.keyboard.press('Tab');expect(await page.evaluate(()=>Boolean(document.activeElement.closest('dialog')))).toBe(true);
