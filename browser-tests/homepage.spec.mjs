@@ -3,6 +3,8 @@ import {readFile} from 'node:fs/promises';
 import {renderSite} from '../scripts/build.mjs';
 const template=await readFile(new URL('../src/index.html',import.meta.url),'utf8');
 const site=JSON.parse(await readFile(new URL('../src/site.json',import.meta.url),'utf8'));
+// The nav clicks above start a smooth scroll; clicking while the page is still moving can miss the target.
+const settled=page=>page.waitForFunction(()=>new Promise(done=>{const y=scrollY;requestAnimationFrame(()=>requestAnimationFrame(()=>done(scrollY===y)));}));
 // Safari's engine on macOS and Windows skips links on Tab unless Option/Alt is held; Linux WebKit does not.
 const linkTab=browserName=>browserName==='webkit'&&process.platform!=='linux'?'Alt+Tab':'Tab';
 
@@ -12,7 +14,7 @@ test('homepage navigation and FAQs work without browser errors',async({page,isMo
  for(const target of ['services','process','contact'].filter(x=>x==='contact'||site.sections?.[x]!==false)){
   await page.locator(`nav a[href="#${target}"]`).click();await expect(page).toHaveURL(new RegExp(`#${target}$`));await expect(page.locator(`#${target}`)).toBeInViewport();
  }
- if(site.sections?.faq!==false){const faq=page.locator('details').first(),summary=faq.locator('summary'),press=()=>isMobile?summary.tap():summary.click();await press();await expect(faq).toHaveJSProperty('open',true);await expect(faq.locator('p')).toBeVisible();await press();await expect(faq).toHaveJSProperty('open',false);}
+ if(site.sections?.faq!==false){const faq=page.locator('details').first(),summary=faq.locator('summary'),press=()=>isMobile?summary.tap():summary.click();await settled(page);await press();await expect(faq).toHaveJSProperty('open',true);await expect(faq.locator('p')).toBeVisible();await press();await expect(faq).toHaveJSProperty('open',false);}
  expect(errors).toEqual([]);
 });
 
