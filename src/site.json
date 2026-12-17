@@ -1,70 +1,74 @@
 {
   "example": true,
-  "name": "Good Neighbor",
-  "tagline": "Home services, made simple.",
-  "location": "Your town, your neighborhood",
-  "headline": "More time for the place you call home.",
-  "description": "Thoughtful help with everyday home care. Tell us what you need, and let\u2019s make a plan that fits.",
+  "name": "Cedar & Co.",
+  "tagline": "Home repair and small renovations",
+  "location": "Serving Anytown and nearby",
+  "headline": "Home repairs, handled start to finish.",
+  "description": "One crew for the fixes, upgrades and small renovations on your list. Clear written quotes, scheduled visits, and a clean house when we leave.",
   "email": "hello@example.com",
   "siteUrl": "",
   "contactMode": "demo",
   "bookingUrl": "",
   "services": [
     {
-      "name": "Everyday care",
-      "description": "A helping hand for the recurring tasks that keep your home feeling good."
+      "name": "Repairs and fixes",
+      "description": "Drywall, doors, trim, fixtures and the small jobs that keep piling up."
     },
     {
-      "name": "A fresh start",
-      "description": "Focused help when a space needs extra attention and a little more time."
+      "name": "Kitchen and bath refresh",
+      "description": "New cabinets, counters, tile and lighting, without a full gut remodel."
     },
     {
-      "name": "Your next chapter",
-      "description": "Support for moving, settling in and making a space your own."
+      "name": "Seasonal upkeep",
+      "description": "Gutters, caulking, weather sealing and a walk-through before the weather turns."
     }
   ],
   "copy": {
     "navServices": "Services",
-    "navProcess": "Our approach",
-    "navContact": "Get in touch",
-    "cta": "Let\u2019s make a plan",
-    "serviceCta": "Explore this service",
+    "navProcess": "How it works",
+    "navContact": "Get a quote",
+    "cta": "Request a quote",
+    "serviceCta": "Ask about this",
     "heroSteps": [
-      "Tell us what matters",
-      "Make a plan",
-      "Enjoy your space"
+      "Tell us what needs doing",
+      "Get a clear, written quote",
+      "We fix it and clean up"
     ],
-    "servicesEyebrow": "Help that fits your life",
-    "servicesHeading": "A little support. A lot more possibility.",
-    "processEyebrow": "Keep it simple",
-    "processHeading": "Good work starts with a conversation.",
+    "servicesEyebrow": "What we do",
+    "servicesHeading": "The jobs on your list, handled by one crew.",
+    "processEyebrow": "How it works",
+    "processHeading": "No surprises, from first call to final walkthrough.",
     "processSteps": [
       {
-        "title": "Tell us about your space.",
-        "description": "Share what you need and the timing you have in mind."
+        "title": "Describe the job",
+        "description": "Send a few details, and photos if you have them."
       },
       {
-        "title": "Agree on the details.",
-        "description": "Confirm the scope, price and availability before anything is scheduled."
+        "title": "Get a written quote",
+        "description": "Scope, price and timing in writing before anything is scheduled."
       },
       {
-        "title": "Make it your own.",
-        "description": "Ask questions, share priorities and find a plan that works for you."
+        "title": "We do the work",
+        "description": "Scheduled visits, tidy work areas and a final walkthrough with you."
       }
     ],
-    "faqHeading": "A few questions?",
+    "faqHeading": "Common questions",
     "faqs": [
       {
-        "question": "What happens when I get in touch?",
-        "answer": "A conversation comes first. A request does not confirm a booking; scope and availability need to be agreed."
+        "question": "Does sending a request book a visit?",
+        "answer": "No. A request starts the conversation. Scope, price and a time are agreed before anything is booked."
       },
       {
-        "question": "What if I\u2019m not sure which service fits?",
-        "answer": "Describe what you need help with. We can start there."
+        "question": "What if I\u2019m not sure what I need?",
+        "answer": "Describe the problem in your own words. We can start from there."
+      },
+      {
+        "question": "Do you take small jobs?",
+        "answer": "Yes. Small fixes are a big part of the work. Bundle a few together and we can usually do them in one visit."
       }
     ],
-    "contactEyebrow": "Your next step",
-    "contactHeading": "Let\u2019s make room for a better day."
+    "contactEyebrow": "Ready when you are",
+    "contactHeading": "Tell us what needs fixing."
   },
   "sections": {
     "services": true,

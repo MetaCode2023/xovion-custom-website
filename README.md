@@ -42,7 +42,7 @@ The Cloudflare button opens account/repository setup and can publish the fiction
 - Unit tests plus Chromium and WebKit (Safari engine) browser checks in GitHub Actions; deployment is manual until you choose automation.
 - Copy-paste UI/UX improvement prompts that preserve your own visual identity.
 
-The sample business **Good Neighbor** is fictional. No client data, photography or paid assets are included. The demo form sends and saves nothing. Live contact options are an email link or your existing HTTPS scheduling/request link; custom forms and integrations are optional later work.
+The sample business **Cedar & Co.** is fictional. No client data, photography or paid assets are included. The demo form sends and saves nothing. Live contact options are an email link or your existing HTTPS scheduling/request link; custom forms and integrations are optional later work.
 
 ## Run it
 
