@@ -1,0 +1,44 @@
+{
+  "example": true,
+  "name": "Ironside Roll-Off",
+  "tagline": "Dumpster rental and cleanouts",
+  "location": "Serving Anytown and the surrounding area",
+  "headline": "Roll-offs. Right on time.",
+  "description": "Dumpster rentals and full-service cleanouts for homeowners and contractors. Pick a size, pick a day, and we drop it where you need it.",
+  "email": "hello@example.com",
+  "siteUrl": "",
+  "contactMode": "demo",
+  "bookingUrl": "",
+  "services": [
+    {"name": "24-hour drop", "description": "Room cleanouts and small jobs. Dropped in the morning, gone the next day."},
+    {"name": "Weekend project", "description": "Three days for remodels, roof tear-offs and big yard work."},
+    {"name": "Full-service cleanout", "description": "We load it, haul it and sweep up. You point, we lift."}
+  ],
+  "copy": {
+    "navServices": "Rentals",
+    "navProcess": "How it works",
+    "navContact": "Get a quote",
+    "cta": "Book a dumpster",
+    "serviceCta": "Book this",
+    "heroSteps": ["Locally owned and operated", "Same-day delivery available", "Upfront, flat pricing"],
+    "servicesEyebrow": "Pick your rental",
+    "servicesHeading": "The right box for the job.",
+    "processEyebrow": "How it works",
+    "processHeading": "Three steps. Zero hassle.",
+    "processSteps": [
+      {"title": "Pick a size and a day", "description": "Choose a rental and a drop-off date that works for you."},
+      {"title": "We drop it off", "description": "Placed where you need it, on boards to protect your driveway."},
+      {"title": "We haul it away", "description": "Call when you are done, or we pick up on the scheduled day."}
+    ],
+    "faqHeading": "Questions, answered.",
+    "faqs": [
+      {"question": "Does a request book my dumpster?", "answer": "No. A request starts the conversation. The size, date and price are confirmed with you before anything is scheduled."},
+      {"question": "What can't go in the dumpster?", "answer": "Paint, chemicals, tires, batteries and other hazardous items. Ask if you are not sure and we will tell you."},
+      {"question": "Will it damage my driveway?", "answer": "We set the container on boards to spread the weight and protect the surface."}
+    ],
+    "contactEyebrow": "Ready to clean house?",
+    "contactHeading": "Get your dumpster on the calendar."
+  },
+  "sections": {"services": true, "process": true, "faq": true},
+  "businessDetails": {"phone": "", "hours": [], "serviceAreas": [], "address": "", "directionsUrl": ""}
+}

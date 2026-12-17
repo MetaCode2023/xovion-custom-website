@@ -1,0 +1,44 @@
+{
+  "example": true,
+  "name": "Juniper & Slate",
+  "tagline": "Landscape design and lighting",
+  "location": "Serving the valley and nearby communities",
+  "headline": "Landscape design and lighting, built to last.",
+  "description": "From full backyard redesigns to outdoor lighting, we plan and build outdoor spaces that change how a property looks and lives.",
+  "email": "hello@example.com",
+  "siteUrl": "",
+  "contactMode": "demo",
+  "bookingUrl": "",
+  "services": [
+    {"name": "Landscape redesign", "description": "Full backyard and front-yard transformations, from concept through installation."},
+    {"name": "Outdoor lighting", "description": "Low-voltage lighting for paths, trees and the face of the home."},
+    {"name": "Hardscape and planting", "description": "Pavers, walkways, garden beds and planting plans built for the climate."}
+  ],
+  "copy": {
+    "navServices": "Services",
+    "navProcess": "Process",
+    "navContact": "Free consultation",
+    "cta": "Book a consultation",
+    "serviceCta": "Explore",
+    "heroSteps": ["Free consultation", "Licensed and insured", "Design through installation"],
+    "servicesEyebrow": "What we do",
+    "servicesHeading": "One team for the whole property.",
+    "processEyebrow": "A simple first step",
+    "processHeading": "Tell us what you\u2019re thinking about.",
+    "processSteps": [
+      {"title": "Share the project", "description": "No drawings or finished plan needed. Tell us what you have in mind."},
+      {"title": "We walk the property", "description": "We look at the space together and talk through options and budget."},
+      {"title": "Design, then build", "description": "You approve a written plan before any work is scheduled."}
+    ],
+    "faqHeading": "Before you call",
+    "faqs": [
+      {"question": "Does a consultation request book a project?", "answer": "No. It starts the conversation. Scope, price and timing are agreed in writing before anything is scheduled."},
+      {"question": "Do I need a design already?", "answer": "No. Many projects start with a few photos and an idea. We help shape the rest."},
+      {"question": "Do you take smaller projects?", "answer": "Yes. Lighting, a single bed or a walkway are all good places to start."}
+    ],
+    "contactEyebrow": "Start here",
+    "contactHeading": "Have a project in mind?"
+  },
+  "sections": {"services": true, "process": true, "faq": true},
+  "businessDetails": {"phone": "", "hours": [], "serviceAreas": [], "address": "", "directionsUrl": ""}
+}

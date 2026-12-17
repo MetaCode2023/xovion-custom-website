@@ -1,11 +1,12 @@
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 async function fill(page){await page.locator('[name=name]').fill('Sample Workshop');await page.locator('[name=location]').fill('Example town');await page.locator('#business-form [name=description]').fill('We discuss repair requests.');await page.locator('[name=services]').fill('Repair consultation');}
-test('onboarding generates downloadable kit without submitting business details',async({page,context})=>{
- await context.grantPermissions(['clipboard-read','clipboard-write']);
+test('onboarding generates downloadable kit without submitting business details',async({page,context,browserName})=>{
+ const readsClipboard=browserName==='chromium';
+ if(readsClipboard)await context.grantPermissions(['clipboard-read','clipboard-write']);
  const writes=[];page.on('request',request=>{if(!['GET','HEAD'].includes(request.method()))writes.push(request.url());});
  await page.goto('/start/');await expect(page.locator('h1')).toBeVisible();await fill(page);await page.getByRole('button',{name:'Create my brief and prompt'}).click();expect(await page.locator('#kit-text').inputValue()).toContain('Sample Workshop');
- await page.getByRole('button',{name:'Copy everything'}).click();await expect(page.getByRole('status')).toContainText('Copied');expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain('Sample Workshop');
+ await page.getByRole('button',{name:'Copy everything'}).click();await expect(page.getByRole('status')).toContainText('Copied');if(readsClipboard)expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain('Sample Workshop');
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download complete kit',exact:true}).click();const file=await download;expect(file.suggestedFilename()).toBe('WEBSITE-KIT.md');const contents=await readFile(await file.path(),'utf8');expect(contents).toContain('Sample Workshop');expect(contents).toContain('Do not publish');expect(contents).toContain('First save the business brief');
  await page.locator('[name=name]').fill('Updated name');await expect(page.locator('#output')).toBeHidden();await page.getByRole('button',{name:'Clear answers'}).click();await expect(page.locator('[name=name]')).toHaveValue('');expect(writes).toEqual([]);
 });
