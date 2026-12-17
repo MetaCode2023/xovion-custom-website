@@ -31,7 +31,7 @@ document.querySelector('#download-kit').addEventListener('click',()=>{
 });
 document.querySelector('#copy-kit').addEventListener('click',async()=>{
  if(!kit)return;const selectedKit=kit;
- try{await navigator.clipboard.writeText(selectedKit.combined);if(kit===selectedKit)status.textContent='Copied. Paste the brief and prompt into your Codex project.';}
+ try{await navigator.clipboard.writeText(selectedKit.combined);if(kit===selectedKit)status.textContent='Copied. Paste the brief and prompt into your AI agent in the project folder.';}
  catch{if(kit===selectedKit)selectText();}
 });
 document.querySelector('#clear').addEventListener('click',()=>{form.reset();invalidate();clearErrors();progress();status.textContent='Cleared. Your details were not stored.';form.elements.namedItem('name').focus();});

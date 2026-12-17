@@ -35,6 +35,7 @@ Light UI polish: consistent surface/button/input radii, calmer heading sizing, t
 ## Tightening pass — 2026-12-17
 
 - README leads with the positioning: real code in your own GitHub, hosted on your own Cloudflare account, edited by any AI coding agent (not a drag-and-drop builder). Added `CLAUDE.md` pointing at `AGENTS.md` so Claude Code picks up the same rules as Codex.
+- The /start/ questionnaire now speaks to any AI coding agent instead of Codex only (the kit heading in the download is "First AI agent prompt").
 - Browser checks now also run in WebKit (the Safari engine) at desktop and phone sizes in GitHub Actions. The clipboard read-back assertion stays Chromium-only because WebKit does not support clipboard permissions in Playwright; the copy status is still checked in both. This is not real Safari/iPhone hardware testing.
 - Deploy-button path rehearsed without an account: clean copy with no Git index, `npm ci`, `npm run build`, then the button's deploy script (`npm run verify` and `wrangler deploy --dry-run --env ""`) all passed on Node 22. Workers Builds honors `.nvmrc` (22). An account-backed run is still unrecorded.
 - Template repository setting still needs the owner (GitHub refuses settings writes from the agent).
