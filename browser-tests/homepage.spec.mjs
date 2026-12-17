@@ -5,8 +5,9 @@ const template=await readFile(new URL('../src/index.html',import.meta.url),'utf8
 const site=JSON.parse(await readFile(new URL('../src/site.json',import.meta.url),'utf8'));
 // The nav clicks above start a smooth scroll; clicking while the page is still moving can miss the target.
 const settled=page=>page.waitForFunction(()=>new Promise(done=>{const y=scrollY;requestAnimationFrame(()=>requestAnimationFrame(()=>done(scrollY===y)));}));
-// Safari's engine on macOS and Windows skips links on Tab unless Option/Alt is held; Linux WebKit does not.
-const linkTab=browserName=>browserName==='webkit'&&process.platform!=='linux'?'Alt+Tab':'Tab';
+// Safari's engine on macOS and Windows leaves links out of Tab order by default (a browser setting the
+// page cannot change); Linux WebKit includes them. There we check the skip link comes first and focus it directly.
+const tabSkipsLinks=browserName=>browserName==='webkit'&&process.platform!=='linux';
 
 test('homepage navigation and FAQs work without browser errors',async({page,isMobile})=>{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -26,12 +27,15 @@ test('service dialog validates, sends nothing and resets after closing',async({p
  await dialog.getByRole('button',{name:'Preview next step'}).click();await expect(dialog.locator('form')).toBeVisible();
  expect(await dialog.locator('input').evaluate(x=>x.validity.valueMissing)).toBe(true);
  await dialog.locator('input').fill('Sample');await dialog.getByRole('button',{name:'Preview next step'}).click();await expect(page.getByRole('status')).toContainText('Nothing was sent or saved');await expect(page.getByRole('status')).toBeFocused();await expect(dialog.locator('form')).toBeHidden();
- await page.getByRole('button',{name:'Close',exact:true}).click();await expect(dialog).not.toBeVisible();await opener.click();await expect(dialog.locator('input')).toHaveValue('');await expect(dialog.locator('form')).toBeVisible();await expect(page.getByRole('status')).toBeEmpty();
+ await page.getByRole('button',{name:'Close',exact:true}).click();await expect(dialog).not.toBeVisible();await settled(page);await opener.click();await expect(dialog.locator('input')).toHaveValue('');await expect(dialog.locator('form')).toBeVisible();await expect(page.getByRole('status')).toBeEmpty();
  expect(submissions).toEqual([]);
 });
 
 test('keyboard users can skip navigation and close the dialog with Escape',async({page,browserName})=>{
- await page.goto('/');await page.keyboard.press(linkTab(browserName));await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#main$/);
+ await page.goto('/');const skip=page.getByRole('link',{name:'Skip to content'});
+ if(tabSkipsLinks(browserName)){expect(await page.evaluate(()=>document.querySelector('a[href],button,input,select,textarea,summary,[tabindex]')?.textContent.trim())).toBe('Skip to content');await skip.focus();}
+ else await page.keyboard.press('Tab');
+ await expect(skip).toBeFocused();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#main$/);
  if(site.contactMode!=='demo')return;
  const opener=page.locator('.hero [data-demo]');await opener.focus();await page.keyboard.press('Enter');await expect(page.getByRole('dialog')).toBeVisible();
  await page.keyboard.press('Tab');expect(await page.evaluate(()=>Boolean(document.activeElement.closest('dialog')))).toBe(true);

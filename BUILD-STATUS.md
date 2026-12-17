@@ -51,6 +51,6 @@ The single sample is replaced by three themes, each rebuilt from one of the owne
 Found in a recorded Windows run of a copy of this template:
 - `tests/themes.test.mjs` built its root from `URL.pathname`, which gives `/C:/...` on Windows and became `C:\C:\...`. It now uses `fileURLToPath`, so `npm run verify` no longer fails there.
 - `npm run build` emptied `dist/` by deleting the folder, which fails with EBUSY on Windows while `npm run dev` holds it open. It now empties the folder's contents and retries briefly locked files.
-- WebKit on macOS and Windows skips links on Tab unless Alt/Option is held (Linux WebKit does not). The skip-link check presses Alt+Tab there. The FAQ check taps on touch devices and reads the `open` property.
+- WebKit on macOS and Windows leaves links out of Tab order by default (Linux WebKit does not). There the skip-link check confirms the skip link is the first focusable element and focuses it directly. The FAQ check taps on touch devices and reads the `open` property, and the FAQ and dialog checks wait for smooth scrolling to stop before clicking.
 - The preview Worker name is now `my-business-website-preview`.
-Checked here on Linux (unit tests, Chromium browser checks). The Windows-only behaviour was not reproduced in this environment; rerun `npm run verify` and `npm run test:browser` on Windows to confirm.
+Checked here on Linux (unit tests, Chromium browser checks). Austin's Windows run then confirmed the path and FAQ fixes; the skip-link and dialog-reopen changes followed from that run. Rerun `npm run verify` and `npm run test:browser` on Windows to confirm.
