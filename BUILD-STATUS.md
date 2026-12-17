@@ -31,3 +31,11 @@ Live homepage and onboarding were verified at https://xovion-website-preview.met
 The form now shows four essentials first, expandable optional details, completion progress, field-specific errors with focus, stale-kit prevention and a clear next action. Inputs have length/control-character checks. Preview homepages link to onboarding; production still excludes it. Automated browser coverage includes clipboard rejection, field focus and invalid contact recovery. Human usability and Safari review remain unperformed.
 
 Light UI polish: consistent surface/button/input radii, calmer heading sizing, three clear step cards, a completion badge, a defined optional-details panel and cleaner phone navigation. Existing generation, copy, download and validation behavior is preserved. Browser and live deployment checks accompany this pass.
+
+## Tightening pass — 2026-12-17
+
+- README leads with the positioning: real code in your own GitHub, hosted on your own Cloudflare account, edited by any AI coding agent (not a drag-and-drop builder). Added `CLAUDE.md` pointing at `AGENTS.md` so Claude Code picks up the same rules as Codex.
+- Browser checks now also run in WebKit (the Safari engine) at desktop and phone sizes in GitHub Actions. The clipboard read-back assertion stays Chromium-only because WebKit does not support clipboard permissions in Playwright; the copy status is still checked in both. This is not real Safari/iPhone hardware testing.
+- Deploy-button path rehearsed without an account: clean copy with no Git index, `npm ci`, `npm run build`, then the button's deploy script (`npm run verify` and `wrangler deploy --dry-run --env ""`) all passed on Node 22. Workers Builds honors `.nvmrc` (22). An account-backed run is still unrecorded.
+- Template repository setting still needs the owner (GitHub refuses settings writes from the agent).
+- The September workers.dev preview no longer appears in the connected Cloudflare accounts; a hosted demo now lives on xovion.app (`/builds/custom-website/`).

@@ -9,7 +9,9 @@ export default defineConfig({
  use:{baseURL:'http://127.0.0.1:8791',trace:'retain-on-failure',screenshot:'only-on-failure'},
  projects:[
   {name:'desktop-chromium',use:{browserName:'chromium',viewport:{width:1280,height:800}}},
-  {name:'mobile-chromium',use:{browserName:'chromium',viewport:{width:390,height:844},isMobile:true,hasTouch:true}}
+  {name:'mobile-chromium',use:{browserName:'chromium',viewport:{width:390,height:844},isMobile:true,hasTouch:true}},
+  {name:'desktop-webkit',use:{browserName:'webkit',viewport:{width:1280,height:800}}},
+  {name:'mobile-webkit',use:{browserName:'webkit',viewport:{width:390,height:844},isMobile:true,hasTouch:true}}
  ],
  webServer:{
   command:'npm run build && wrangler dev --env "" --local --ip 127.0.0.1 --port 8791',

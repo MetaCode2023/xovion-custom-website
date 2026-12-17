@@ -1,8 +1,16 @@
-# Build your own custom website with Codex
+# Build your own custom website with AI
 
 A working website starter from [Xovion Labs](https://xovionlabs.com), packaged with the context, prompts and launch steps to make it yours.
 
-**You own the code.** Use Codex to customize your pages, review them locally, then deploy through GitHub to Cloudflare. Come back to the same project whenever you want to change something.
+**This is not a drag-and-drop site builder.** It is real code: plain HTML, CSS and JavaScript in your own GitHub repository, hosted on your own Cloudflare account. Your AI coding agent (Codex, Claude Code or any agent that reads `AGENTS.md`) edits the source, tests run before anything ships, and nothing locks you into a platform. Come back to the same project whenever you want to change something, or take it anywhere.
+
+| Drag-and-drop "AI website" builders | This starter |
+|---|---|
+| Your site lives inside their platform | The code lives in your GitHub repo |
+| Usually a monthly plan to keep the site up | Your own Cloudflare account; check its current free-plan limits |
+| Edit inside their editor | Any AI coding agent or editor works on plain files |
+| Hard to move | Copy the folder and go |
+| Whatever checks the platform runs | 24 unit tests plus Chromium and WebKit browser checks on every push |
 
 ## Start here
 
@@ -31,7 +39,7 @@ The Cloudflare button opens account/repository setup and can publish the fiction
 - Cloudflare Worker and Static Assets configuration.
 - Production checks that reject fictional content, demo contact mode and missing domain settings.
 - Codex project instructions, business worksheet, launch and maintenance prompts.
-- Unit tests and Chromium browser checks in GitHub Actions; deployment is manual until you choose automation.
+- Unit tests plus Chromium and WebKit (Safari engine) browser checks in GitHub Actions; deployment is manual until you choose automation.
 - Copy-paste UI/UX improvement prompts that preserve your own visual identity.
 
 The sample business **Good Neighbor** is fictional. No client data, photography or paid assets are included. The demo form sends and saves nothing. Live contact options are an email link or your existing HTTPS scheduling/request link; custom forms and integrations are optional later work.
@@ -83,11 +91,11 @@ Use [docs/UI-UX-PROMPTS.md](docs/UI-UX-PROMPTS.md) to ask Codex for clearer cont
 To run browser checks locally:
 
 ```sh
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run test:browser
 ```
 
-Browser checks start the actual local Wrangler Worker on port 8791 and cover navigation, FAQs, demo validation/reset, keyboard access, overflow and Worker responses. Live email/booking modes check configured links without contacting the provider. Chromium runs at desktop and phone viewport sizes; this is not Safari/iPhone hardware verification or a complete accessibility audit. GitHub Actions installs required Linux browser dependencies. On Linux, use `npx playwright install --with-deps chromium` if system libraries are missing. Keep `npm run verify` for the lightweight checks; browser checks run separately and are required in CI.
+Browser checks start the actual local Wrangler Worker on port 8791 and cover navigation, FAQs, demo validation/reset, keyboard access, overflow and Worker responses. Live email/booking modes check configured links without contacting the provider. Chromium and WebKit (the engine behind Safari) run at desktop and phone viewport sizes. WebKit on Linux is close to Safari but is not Safari/iPhone hardware verification, and none of this is a complete accessibility audit. GitHub Actions installs required Linux browser dependencies. On Linux, use `npx playwright install --with-deps chromium webkit` if system libraries are missing. Keep `npm run verify` for the lightweight checks; browser checks run separately and are required in CI.
 
 ## Tailor the starter
 
