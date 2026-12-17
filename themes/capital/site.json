@@ -1,0 +1,44 @@
+{
+  "example": true,
+  "name": "Harborline Capital",
+  "tagline": "Real estate investment",
+  "location": "Investing across the region",
+  "headline": "Real estate investment, built for the long run.",
+  "description": "We acquire, improve and operate multifamily and self-storage properties, with a long-term view on people, performance and stewardship.",
+  "email": "hello@example.com",
+  "siteUrl": "",
+  "contactMode": "demo",
+  "bookingUrl": "",
+  "services": [
+    {"name": "Acquisitions", "description": "Well-located properties with clear room to improve, bought with careful underwriting."},
+    {"name": "Asset management", "description": "Hands-on operations, thoughtful renovations and steady attention to residents."},
+    {"name": "Investor partnerships", "description": "Clear reporting and aligned incentives for the people who invest alongside us."}
+  ],
+  "copy": {
+    "navServices": "What we do",
+    "navProcess": "Approach",
+    "navContact": "Contact",
+    "cta": "Talk with our team",
+    "serviceCta": "Learn more",
+    "heroSteps": ["Long-term focus", "Aligned capital", "Disciplined execution"],
+    "servicesEyebrow": "What we do",
+    "servicesHeading": "A portfolio with purpose.",
+    "processEyebrow": "Our approach",
+    "processHeading": "Disciplined by design.",
+    "processSteps": [
+      {"title": "Invested alongside you", "description": "We put our own capital into the deals we offer, so our interests line up with yours."},
+      {"title": "Thoughtful acquisitions", "description": "We buy fewer properties and study each one closely before we commit."},
+      {"title": "Active stewardship", "description": "Value comes from attentive operations, not just from the day we buy."}
+    ],
+    "faqHeading": "Common questions",
+    "faqs": [
+      {"question": "Does reaching out commit me to anything?", "answer": "No. A message starts a conversation. Any investment is described in full, in writing, before you decide."},
+      {"question": "Do you buy properties from owners directly?", "answer": "Yes. If you own a property and are thinking about selling, we are glad to talk."},
+      {"question": "How do you report to investors?", "answer": "Regular written updates on performance, operations and plans for each property."}
+    ],
+    "contactEyebrow": "Let\u2019s talk",
+    "contactHeading": "Good investments start with good conversations."
+  },
+  "sections": {"services": true, "process": true, "faq": true},
+  "businessDetails": {"phone": "", "hours": [], "serviceAreas": [], "address": "", "directionsUrl": ""}
+}

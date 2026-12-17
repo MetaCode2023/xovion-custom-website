@@ -18,4 +18,11 @@ jobs:
       - run: npx wrangler deploy --dry-run --env ""
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:browser
+      - name: Browser checks for the other sample themes
+        run: |
+          for theme in estate capital; do
+            npm run theme -- "$theme"
+            npm run test:browser
+          done
+          npm run theme -- haul
       - run: npm run test:first-run

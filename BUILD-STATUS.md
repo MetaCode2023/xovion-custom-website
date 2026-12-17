@@ -41,3 +41,7 @@ Light UI polish: consistent surface/button/input radii, calmer heading sizing, t
 - Template repository setting still needs the owner (GitHub refuses settings writes from the agent).
 - The September workers.dev preview no longer appears in the connected Cloudflare accounts; a hosted demo now lives on xovion.app (`/builds/custom-website/`).
 - Sample site redesigned (Dec 17): the fictional business is now "Cedar & Co.", a home repair crew, with a modern layout (sticky header, hero with a plan card built from `copy.heroSteps`, dark featured service card, dark process panel, two-column FAQ, gradient contact panel) and a new favicon. Same placeholders, selectors and demo behavior; no images or third-party assets.
+
+## Sample themes — 2026-12-17
+
+The single sample is replaced by three themes, each rebuilt from one of the owner's real business sites and de-identified: `haul` (dumpster rental style, default), `estate` (landscape design style) and `capital` (investment firm style). New fictional names, copy and marks; no real phone numbers, emails, addresses, domains, reviews, people, city references or property photos. The few photos kept are generic images from the owner's own sites that show no real property or brand. Fonts (Inter, Playfair Display, DM Sans) are bundled from Fontsource with their OFL licenses. `npm run theme` switches themes with backups; `tests/themes.test.mjs` checks each theme renders, keeps the test hooks, bundles every referenced asset and loads nothing remote. CI runs the browser suite against all three themes.

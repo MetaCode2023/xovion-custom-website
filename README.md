@@ -28,7 +28,7 @@ The Cloudflare button opens account/repository setup and can publish the fiction
 
 ## What is included
 
-- Responsive homepage with optional services, process and FAQ sections, plus an interactive demo form.
+- Three complete sample designs (`haul`, `estate`, `capital`), each a responsive homepage with optional services, process and FAQ sections, plus an interactive demo form.
 - Optional phone, hours, service areas, public address and directions link.
 - Four fictional business-brief examples and a first-time-user walkthrough.
 - Private-information checks for common credential files and secret patterns.
@@ -42,7 +42,19 @@ The Cloudflare button opens account/repository setup and can publish the fiction
 - Unit tests plus Chromium and WebKit (Safari engine) browser checks in GitHub Actions; deployment is manual until you choose automation.
 - Copy-paste UI/UX improvement prompts that preserve your own visual identity.
 
-The sample business **Cedar & Co.** is fictional. No client data, photography or paid assets are included. The demo form sends and saves nothing. Live contact options are an email link or your existing HTTPS scheduling/request link; custom forms and integrations are optional later work.
+## Three sample looks
+
+The kit ships with three complete designs, each based on a real business website built this way and then de-identified: new fictional business names, copy and logos, no real contact details, people, reviews or properties.
+
+| Theme | Feel | Sample business (fictional) |
+|---|---|---|
+| `haul` (default) | Bold and high-contrast, for trades and service businesses | Ironside Roll-Off, dumpster rental |
+| `estate` | Refined and editorial, serif type, photo cards | Juniper & Slate, landscape design |
+| `capital` | Navy and gold, glass panels, for firms and professional services | Harborline Capital, real estate investment |
+
+Switch with `npm run theme -- estate`. That replaces the design and the sample content and backs up your current files in `.setup-backups/`. To change only the design and keep your own `src/site.json`, add `--keep-content`. Fonts are bundled under the SIL Open Font License (see `public/theme/FONT-LICENSE-*.txt`); no outside font or image service is loaded.
+
+The sample businesses are fictional. No client data, photography or paid assets are included. The demo form sends and saves nothing. Live contact options are an email link or your existing HTTPS scheduling/request link; custom forms and integrations are optional later work.
 
 ## Run it
 
